@@ -44,8 +44,10 @@ The environment variables for the vector store and search are defined in the.env
 
 ## Commands
 
+* `python build_chunks.py` to generate chunks
 * `python build_index.py` to build the index
 * `python search.py` to search for vectors
+* `python bm25_search.py` to fetch result comparision using both search methods 
 
 ## Qdrant DB - Storing + Retriving the data 
 
