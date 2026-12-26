@@ -1,5 +1,8 @@
-"""Request and response models for the /search endpoint.
-Pydantic enforces type safety at the API boundary - same pattern as Module 0.
+"""Request and response models for the /search and /ask endpoints.
+Pydantic enforces type safety at the API boundary - same pattern as FastAPI's request and response models.
+
+SearchRequest/SearchResult/SearchResponse carried forward from /search endpoint
+endpoint. AskRequest/SourceInfo/AskResponse are for /ask.
 """
 from __future__ import annotations
 from typing import List
@@ -21,3 +24,15 @@ class SearchResult(BaseModel):
 
 class SearchResponse(BaseModel):
     results: List[SearchResult]
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=1000)
+
+class SourceInfo(BaseModel):
+    source: str
+    chunk_id: str
+
+class AskResponse(BaseModel):
+    answer: str
+    sources: List[SourceInfo]
+    confidence: str  # "high" or "low"
